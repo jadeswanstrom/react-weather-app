@@ -31,7 +31,11 @@ const Weather = () => {
     location: '',
     icon: sun_icon,
   });
-  const [forecast, setForecast] = useState([]);  
+  const [forecast, setForecast] = useState([]); 
+  
+    const toFahrenheit = (c) =>
+    c == null ? null : Math.round(c * 9 / 5 + 32);
+    
   const [error, setError] = useState('');
 
   const search = async (city) => {
@@ -115,8 +119,16 @@ const Weather = () => {
      
       <img className="weather-icon" src={weatherData.icon} alt="Weather" />
       <p className="temperature">
-        {weatherData.temperature !== null ? `${weatherData.temperature}°C` : '--'}
-      </p>
+  {weatherData.temperature !== null ? (
+    <>
+      {weatherData.temperature}°C&nbsp;/&nbsp;
+      {toFahrenheit(weatherData.temperature)}°F
+    </>
+  ) : (
+    '--'
+  )}
+</p>
+
       <p className="location">{weatherData.location || '—'}</p>
 
      
